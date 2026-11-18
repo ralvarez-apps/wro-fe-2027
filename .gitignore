@@ -10,3 +10,6 @@ wrangler.deploy.jsonc
 
 # Official WRO rulebooks are copyrighted by the WRO Association: keep local, never commit
 WRO-*.pdf
+
+# CodeGraph index (local; rebuild with `codegraph init`)
+.codegraph/
