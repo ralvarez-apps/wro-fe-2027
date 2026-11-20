@@ -4,12 +4,14 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
 
 [skills]
   adhd-mode = "*"
+  blast-radius-reviewer = "*"
   commit-author = "*"
   design-patterns = "*"
   docs-architect = "*"
   feature-planner = "*"
   frontend-design = "*"
   grill-with-docs = "*"
+  guardrail-builder = "*"
   mockup-architect = "*"
   pdf = "*"
   performance-reviewer = "*"
@@ -20,4 +22,5 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
   test-designer = "*"
   token-economy = "*"
   ui-ux-architect = "*"
+  unslop = "*"
   webapp-testing = "*"

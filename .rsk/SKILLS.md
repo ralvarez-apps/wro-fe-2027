@@ -2,7 +2,7 @@
 
 # Pinned skills
 
-## rsk-guide v0.5.2
+## rsk-guide v0.5.4
 
 Operator's summary of the `rsk` CLI: manage ralvaskills skills via the `.rsk/` manifest, bundles, global installs, and the `rsk mcp` server.
 
@@ -33,7 +33,7 @@ Invoke the full rsk-guide skill for: setting up a project manifest or bundle, ch
 
 Full guide: invoke the rsk-guide skill.
 
-## docs-architect v1.2.1
+## docs-architect v1.2.2
 
 Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the state, and moving a file is a state change.
 
@@ -60,13 +60,13 @@ Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the s
 - Never reuse an ADR number. Keep `adr/` flat; no per-project subfolder there.
 - Create a per-project subfolder inside a type only after ~10 files of that type.
 - Migrate: propose moves and renames, wait for approval, then move.
-- Stale work is pruned, not archived: a backlog item unmoved for 2–3 months is deleted or demoted, and drafts older than 2 months are promoted or deleted.
+- Stale work is pruned, not archived: a backlog item unmoved for 2-3 months is deleted or demoted, and drafts older than 2 months are promoted or deleted.
 - Never duplicate these conventions in `CLAUDE.md`/`AGENTS.md`; point them at `docs/`.
 
 Invoke the full skill when: setting up `docs/`, writing a plan/design/ADR/review, triaging a backlog, or reorganizing an existing docs folder.
 Full guide: invoke the docs-architect skill.
 
-## token-economy v1.1.1
+## token-economy v1.1.3
 
 Spend tokens where they buy accuracy. Cut what persists (context, cache, always-loaded instructions) before what is said.
 
@@ -80,7 +80,7 @@ Spend tokens where they buy accuracy. Cut what persists (context, cache, always-
 - No pasted long output: run the command, or write to a file and read a range. Crop screenshots.
 - Replies lead with the result; no recap, no narration.
 - One task per session; carry it over in a handoff note, not the transcript.
-- Two-failure rule: second failed attempt at the same thing, stop and escalate.
+- Two-failure rule: second failed attempt at the same thing, stop and escalate. Before a third fix, write down the premise the failed fixes share and test it directly.
 - Lookups of 1-3 tool calls stay inline; delegate only with a brief (goal, ruled out, where to look, output shape, word cap).
 - Mechanical work (renames, checklist audits, repeated edits): script first, else cheap worker per batch. Verify with a command, not the worker's word.
 - Default Sonnet at medium effort; escalate via subagent, then fresh session with handoff note. Switch model in place only while context is small.
@@ -103,7 +103,7 @@ Full guide: invoke the token-economy skill.
 
 - frontend-design (no digest, and not readable here; is it installed?)
 
-## ui-ux-architect v1.1.0
+## ui-ux-architect v1.1.1
 
 Implementation standards for accessible, consistent, responsive frontends: WCAG 2.2 AA, Radix + Tailwind 4 + shadcn/ui, design tokens, four UI states, forms, motion, icons, testing.
 
@@ -114,7 +114,7 @@ Implementation standards for accessible, consistent, responsive frontends: WCAG 
 - Contrast: 4.5:1 for normal text, 3:1 for large text and UI components.
 - Every input has a `<label htmlFor>`. Placeholder text is not a label.
 - ARIA only where semantic HTML cannot say it. `aria-label` on icon-only buttons; `aria-hidden` on decorative icons.
-- Respect `prefers-reduced-motion`. Motion is functional only; 100–300 ms; 0 ms under reduce.
+- Respect `prefers-reduced-motion`. Motion is functional only; 100-300 ms; 0 ms under reduce.
 - Use Radix primitives, Tailwind 4, and shadcn/ui recipes. Components live in your repo.
 - Centralize visual decisions as semantic design tokens (OKLCH colors, 4 px spacing scale).
 - Mobile-first; container queries when layout depends on the container; touch targets 44×44 px.
@@ -136,7 +136,7 @@ Invoke the full skill when: designing UI components, building a design system, o
 
 Full guide: invoke the ui-ux-architect skill.
 
-## mockup-architect v1.0.1
+## mockup-architect v1.0.2
 
 Self-contained HTML UI mockups: dated folders, gallery index, token variables, and the fixed preview bar for pages that offer options.
 
@@ -161,7 +161,7 @@ Invoke the full skill when: drawing, comparing or retrofitting a mockup, or when
 
 Full guide: invoke the mockup-architect skill.
 
-## feature-planner v1.1.0
+## feature-planner v1.1.2
 
 First step of the new-feature pipeline: turns a vague request into a requirement, constraints, a design outline and ordered vertical slices. Hands off to grill-with-docs, then tdd.
 
@@ -183,7 +183,7 @@ Invoke the full skill when: the user says "I want to build X" or starts non-triv
 
 Full guide: invoke the feature-planner skill.
 
-## grill-with-docs v1.1.1
+## grill-with-docs v1.1.3
 
 Grilling session that stress-tests an existing plan or design against the domain model, sharpens terms, and updates CONTEXT.md and ADRs inline.
 
@@ -207,7 +207,7 @@ Invoke the full skill when: a plan or design already exists and needs stress-tes
 
 Full guide: invoke the grill-with-docs skill.
 
-## design-patterns v1.1.1
+## design-patterns v1.1.3
 
 Skeptical catalog for Go and Python: which patterns to keep, avoid, or hand to another skill. Consult before adding a pattern; not a refactoring step.
 
@@ -233,7 +233,7 @@ Invoke the full skill when: a pattern is proposed for a change, a cargo-cult pat
 
 Full guide: invoke the design-patterns skill.
 
-## performance-reviewer v1.1.0
+## performance-reviewer v1.2.0
 
 Cross-language performance review: N+1, missing indexes, blocking async I/O, allocation hot paths, unbounded memory, slow algorithms. Measurement-grounded.
 
@@ -264,7 +264,7 @@ Full guide: invoke the performance-reviewer skill.
 
 - pdf (no digest, and not readable here; is it installed?)
 
-## tdd v1.1.2
+## tdd v1.1.3
 
 Test-driven development with a red-green-refactor loop. Tests verify behavior through public interfaces, not implementation. Language-agnostic.
 
@@ -288,7 +288,7 @@ Invoke the full skill when: the user wants to build a feature or fix a bug test-
 
 Full guide: invoke the tdd skill.
 
-## react-architect v1.2.0
+## react-architect v1.2.1
 
 React 19 client standards: TypeScript strict, feature-based folders, hooks-first composition, TanStack Query for server state, zustand for cross-tree client state, Suspense and ErrorBoundary at every async boundary, Radix for a11y.
 
@@ -323,24 +323,24 @@ Invoke the full skill when: writing or reviewing React components, hooks, client
 
 Full guide: invoke the react-architect skill.
 
-## repo-tooling-architect v1.6.1
+## repo-tooling-architect v1.6.4
 
-Language-agnostic repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, minimal pre-commit, env files, Renovate, and agent instruction files.
+Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, minimal pre-commit, env files, Renovate, agent instructions.
 
 ### Always-on rules
-- Add a tool only when all three hold: it pays back on day one, it costs less to install than to go without, and no language-native option covers it. When in doubt, skip.
+- Add a tool only when it pays back on day one, costs less than going without, and no language-native option covers it; when in doubt, skip.
 - Always include `.editorconfig` and `.gitignore`; trim `.gitignore` per language, starting from github/gitignore.
 - Local-only exclusions go in `.git/info/exclude` or `~/.gitignore_global`, not the repo `.gitignore`.
-- Pin tools in one committed file: `mise.toml` by default, `.prototools` as alternative. CI installs the same versions.
+- Pin tools in one committed file - `mise.toml` by default, `.prototools` as alternative; CI installs the same versions.
 - Skip a task runner for single-language projects; add one for multi-language, multi-service, or many multi-step commands.
 - Task (`Taskfile.yml`) is the default, just (`justfile`) the alternative; settle on one per repo.
-- Task names: `module[:submodule…]:verb[:target|mode]`. Verb right after the module; env and service are targets after the verb; unprefixed names only for repo-wide entry points. Full grammar is in `TASKFILE.md`. Stay flat until a module has 5+ tasks.
-- Pre-commit stays minimal: whitespace, EOF, large files, merge conflicts, YAML/JSON, gitleaks. Language linters run in the editor and in CI.
+- Task names: `module[:submodule…]:verb[:target|mode]` - verb after the module, env and service as targets, unprefixed only for repo-wide entry points (grammar in `TASKFILE.md`). Stay flat until a module has 5+ tasks.
+- Pre-commit stays minimal: whitespace, EOF, large files, merge conflicts, YAML/JSON, gitleaks; language linters run in the editor and CI.
 - Non-secret config: committed `.env` plus git-ignored `.env.local`, loaded by Task `dotenv:`. Real secrets come from an external secret manager.
 - `.gitignore` must include `.env.local`; audit any `.env*` pattern. No `direnv` unless you need auto-activation on `cd`.
-- Renovate is the default: minor and patch grouped weekly; security updates immediate; major bumps labeled, never auto-merged. Dependabot is an acceptable alternative for tiny single-language repos.
-- CI defaults to GitHub Actions; `act` is an opt-in free local runner (e.g. when Actions billing blocks). Wire it as one `ci:local` task with a gitignored `.secrets`.
-- `AGENTS.md` is the single source; `CLAUDE.md` stays thin (`@AGENTS.md` plus Claude-only lines), and a nested `AGENTS.md` exists only when that package has its own commands or rules. Aim for under ~150 lines in `AGENTS.md`.
+- Renovate is the default: minor and patch grouped weekly, security immediate, major bumps labeled and never auto-merged; Dependabot suits tiny single-language repos.
+- CI defaults to GitHub Actions; `act` is an opt-in free local runner (when billing blocks), wired as one `ci:local` task with a gitignored `.secrets`.
+- `AGENTS.md` is the single source; `CLAUDE.md` stays thin (`@AGENTS.md` plus Claude-only lines); a nested `AGENTS.md` only when that package has its own commands or rules. Aim for under ~150 lines in `AGENTS.md`.
 
 ### Hard constraints
 - Never copy a whole GitHub `.gitignore` default that covers languages you don't use.
@@ -351,11 +351,11 @@ Language-agnostic repo-root tooling: `.editorconfig`, `.gitignore`, version pins
 - Major dependency bumps are never auto-merged.
 - Don't reimplement the pipeline as shell scripts; run the real workflow file with `act`.
 
-Invoke the full skill when: scaffolding or auditing a repo's tooling layer; choosing version pins, task runner, hooks, env files, or Renovate; writing `AGENTS.md` or `CLAUDE.md`; naming or renaming Taskfile tasks.
+Invoke the full skill when: scaffolding or auditing a repo's tooling layer, choosing pins, task runner, hooks, env files or Renovate, writing `AGENTS.md`/`CLAUDE.md`, or naming Taskfile tasks.
 
 Full guide: invoke the repo-tooling-architect skill.
 
-## commit-author v1.12.1
+## commit-author v1.12.2
 
 Write Conventional Commits messages from a staged diff. Activates only when the user explicitly asks to commit or write the message.
 
@@ -380,7 +380,7 @@ Invoke the full skill when: the user wants a commit message or asks to commit, a
 
 Full guide: invoke the commit-author skill.
 
-## adhd-mode v1.0.1
+## adhd-mode v1.0.3
 
 Reply shape for a reader with ADHD: act first, small steps, visible state.
 
@@ -404,7 +404,7 @@ Invoke the full skill when: the user says "adhd mode" or invokes /adhd-mode, or 
 
 Full guide: invoke the adhd-mode skill.
 
-## test-designer v1.1.0
+## test-designer v1.1.1
 
 Test suite design: logic tests separated from e2e tests, no time-based waiting, injectable clocks, readiness-gated e2e, redundancy pruning, flake triage.
 
