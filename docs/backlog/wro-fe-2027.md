@@ -15,6 +15,8 @@
   plan: [plan](../plans/2026-11-07-threejs-visualiser.md)
 
 ## Later
+- [ ] Add Biome (`@biomejs/biome`, `biome.json`) and point `pnpm lint` at `biome check .` instead of `tsc --noEmit`; it replaces the "add eslint" half of the bundle-split item below; turn on `exactOptionalPropertyTypes` in `tsconfig.json` in the same pass  #wro-fe-2027  P2
+  review: [review](../reviews/2026-11-29-frontend-stack-review.md)
 - [ ] Split the 1.2 MB bundle (dynamic import of the scene) and add eslint  #wro-fe-2027  P3
   plan: [plan](../plans/2026-11-07-threejs-visualiser.md)
 - [ ] Landing or redirect at wro.ralvarez.dev/ (currently 522: nothing behind the 100:: placeholder record)  #wro-fe-2027  P3
