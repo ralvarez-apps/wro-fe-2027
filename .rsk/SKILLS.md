@@ -101,7 +101,7 @@ Full guide: invoke the token-economy skill.
 
 ## frontend-design
 
-- frontend-design (no digest, and not readable here; is it installed?)
+- frontend-design: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
 
 ## ui-ux-architect v1.1.1
 
@@ -258,11 +258,11 @@ Full guide: invoke the performance-reviewer skill.
 
 ## webapp-testing
 
-- webapp-testing (no digest, and not readable here; is it installed?)
+- webapp-testing: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
 
 ## pdf
 
-- pdf (no digest, and not readable here; is it installed?)
+- pdf: Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.
 
 ## tdd v1.1.3
 
@@ -426,3 +426,27 @@ Test suite design: logic tests separated from e2e tests, no time-based waiting, 
 Invoke the full skill when: designing or splitting a test suite, a test sleeps or flakes, or reviewing a PR that adds tests.
 
 Full guide: invoke the test-designer skill.
+
+## comment-hygiene v0.1.0
+
+Audit overlong comments and docstrings in Go, Python and TypeScript. Report first, edit only after approval.
+
+### Always-on rules
+- Warn: line > 100 chars, run >= 4 lines, block or docstring >= 4 lines or > 240 chars. Severe: line > 160, run >= 8, block or docstring >= 10 lines or > 800 chars.
+- Length is a signal, not a verdict. Read the preview before calling a finding real.
+- Never flag directives (`//go:build`, `//nolint`, `# noqa`, `# type:`, `// @ts-`, `// eslint-`, `/// <reference`, `//#region`) or license and SPDX headers. They must stay verbatim.
+- Exclude generated and vendored trees (`*.gen.go`, `*.pb.go`, `*_pb2.py`, `*.d.ts`, `gen/`, `dist/`, `vendor/`, `node_modules`, `.venv`, `.wt`).
+- Code fences, config snippets and command examples inside a comment are documentation. Do not rewrap them.
+- A comment explains why. If it narrates what the next line does, delete it or rename the symbol instead.
+- Reflow, do not shred. A long run that is one sentence is rewrapped, not split into a word ladder.
+- A comment longer than a screen is a document: move it to `docs/` or an ADR and leave a one-line pointer.
+- Write the report to the OS temp dir as `comment-report-<timestamp>.md`, never into the repo unless asked.
+
+### Hard constraints
+- Propose only. Editing comments is a separate, user-approved pass, one file at a time, tests green between files.
+- Never remove a license header, a directive or an exported symbol's contract line to satisfy a length rule.
+- Do not mass-rewrite generated code. Fix the generator input or exclude the tree.
+
+Invoke the full skill when: auditing comment length, trimming comment essays before a review, or wiring a comment gate into CI.
+
+Full guide: invoke the comment-hygiene skill.
