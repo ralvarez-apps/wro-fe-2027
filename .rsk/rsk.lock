@@ -2,13 +2,13 @@ version = 2
 
 [[skills]]
   name = "rsk-guide"
-  version = "0.5.4"
+  version = "0.5.6"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
 [[skills]]
   name = "docs-architect"
-  version = "1.2.2"
+  version = "1.2.3"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -23,6 +23,10 @@ version = 2
   version = ""
   source = "@anthropics/skills"
   transport = "git"
+  url = "https://github.com/anthropics/skills"
+  commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  tree = "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6"
+  path = "skills/frontend-design"
 
 [[skills]]
   name = "ui-ux-architect"
@@ -65,12 +69,20 @@ version = 2
   version = ""
   source = "@anthropics/skills"
   transport = "git"
+  url = "https://github.com/anthropics/skills"
+  commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  tree = "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714"
+  path = "skills/webapp-testing"
 
 [[skills]]
   name = "@anthropics/skills/pdf"
   version = ""
   source = "@anthropics/skills"
   transport = "git"
+  url = "https://github.com/anthropics/skills"
+  commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  tree = "ff7f37394819e5fa311324f953e3c0053a12309d"
+  path = "skills/pdf"
 
 [[skills]]
   name = "tdd"
@@ -86,7 +98,7 @@ version = 2
 
 [[skills]]
   name = "repo-tooling-architect"
-  version = "1.6.4"
+  version = "1.8.2"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
 
@@ -128,6 +140,6 @@ version = 2
 
 [[skills]]
   name = "comment-hygiene"
-  version = "0.1.0"
+  version = "0.1.2"
   source = "@ralvarez-ai/ralvaskills"
   transport = "registry"
