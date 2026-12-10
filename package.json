@@ -9,11 +9,13 @@
     "preview": "vite preview --base /fe/2027/ --outDir dist/fe/2027",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "lint": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
     "deploy": "pnpm build && node --env-file-if-exists=.env scripts/deploy.mjs",
     "deploy:dry": "pnpm build && node --env-file-if-exists=.env scripts/deploy.mjs --dry-run"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "react": "^19.3.1",
@@ -22,6 +24,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
