@@ -16,3 +16,6 @@ WRO-*.pdf
 
 # Skills installed by rsk (symlinks into the rsk cache; rsk.lock pins them)
 .agents/skills/
+
+# Python/TS cache and build artifacts
+coverage/
