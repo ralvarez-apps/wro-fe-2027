@@ -98,7 +98,7 @@ Full guide: invoke the token-economy skill.
 
 - frontend-design: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
 
-## ui-ux-architect v1.1.1
+## ui-ux-architect v1.2.0
 
 Implementation standards for accessible, consistent, responsive frontends: WCAG 2.2 AA, Radix + Tailwind 4 + shadcn/ui, design tokens, four UI states, forms, motion, icons, testing.
 
@@ -109,7 +109,7 @@ Implementation standards for accessible, consistent, responsive frontends: WCAG 
 - Contrast: 4.5:1 for normal text, 3:1 for large text and UI components.
 - Every input has a `<label htmlFor>`. Placeholder text is not a label.
 - ARIA only where semantic HTML cannot say it. `aria-label` on icon-only buttons; `aria-hidden` on decorative icons.
-- Respect `prefers-reduced-motion`. Motion is functional only; 100-300 ms; 0 ms under reduce.
+- Respect `prefers-reduced-motion`. Motion is functional only; 100-300 ms; no movement under reduce.
 - Use Radix primitives, Tailwind 4, and shadcn/ui recipes. Components live in your repo.
 - Centralize visual decisions as semantic design tokens (OKLCH colors, 4 px spacing scale).
 - Mobile-first; container queries when layout depends on the container; touch targets 44×44 px.
@@ -120,6 +120,11 @@ Implementation standards for accessible, consistent, responsive frontends: WCAG 
 - Set `<html lang>` always. Route copy through a translation function if i18n is planned.
 - Test: axe-core in Vitest and Playwright with zero WCAG 2.2 AA violations; Lighthouse a11y 95 or higher; manual keyboard pass.
 - Start at maturity Level 1 (shared primitives in `components/ui/`).
+- One primary job and one primary action per view; same kind of screen, same layout archetype.
+- Spacing and type come from a scale; no horizontal page scroll at 320 px.
+- The URL keeps page, selection, filters and tab; undo beats confirm; errors preserve input.
+- Animate to explain a change, preferring `transform` and `opacity`; INP 200 ms or less, CLS 0.1 or less.
+- Verify rendered state in a browser or with axe, not from source.
 
 ### Hard constraints
 
@@ -127,11 +132,11 @@ Implementation standards for accessible, consistent, responsive frontends: WCAG 
 - Never use icon fonts.
 - Never use the `disabled` attribute on a pending submit button; use `aria-disabled="true"`.
 
-Invoke the full skill when: designing UI components, building a design system, or auditing accessibility; need the component recipes, token template or test setup.
+Invoke the full skill when: designing or building screens, flows, components or a design system; need LAYOUT, VISUAL, FLOW or MOTION, the component recipes, token template or test setup.
 
 Full guide: invoke the ui-ux-architect skill.
 
-## mockup-architect v1.0.2
+## mockup-architect v1.1.0
 
 Self-contained HTML UI mockups: dated folders, gallery index, token variables, and the fixed preview bar for pages that offer options.
 
@@ -139,6 +144,7 @@ Self-contained HTML UI mockups: dated folders, gallery index, token variables, a
 - One `.html` opens from `file://`: inline or sibling CSS/JS, no build step, no CDN.
 - Layout `mockups/<collection>/<YYYY-MM-DD>/` with an `index.html` gallery and a row in the collection README.
 - Colours, radii, fonts are CSS variables on `:root`; variants are `:root[data-<axis>=<value>]`. Reuse the app's token names (`--bg --card --text --muted --line --line-strong --accent --btn-bg --btn-fg --shadow`).
+- For an existing screen, snapshot it with `scripts/snapshot.py` (mock or demo data) and write only `proposal.css`.
 - One question per page; a page offering options says what is decided and recommends one.
 - Numbers are real or marked sample.
 - Pages that offer options use the skill's pv-bar.css and pv-bar.js, copied next to the mockup. Axes go in the `pv-config` JSON before pv-bar.js. State: `<html data-*>`, `localStorage pv-*`, `?key=value` (query wins, not persisted). Add class `pv-clear` to the last section.
@@ -283,7 +289,7 @@ Invoke the full skill when: the user wants to build a feature or fix a bug test-
 
 Full guide: invoke the tdd skill.
 
-## react-architect v1.2.1
+## react-architect v1.3.0
 
 React 19 client standards: TypeScript strict, feature-based folders, hooks-first composition, TanStack Query for server state, zustand for cross-tree client state, Suspense and ErrorBoundary at every async boundary, Radix for a11y.
 
@@ -301,10 +307,12 @@ React 19 client standards: TypeScript strict, feature-based folders, hooks-first
 - Context for static-ish cross-tree state (auth, theme, locale) with a stable provider value.
 - zustand only when Context performance or a non-trivial reducer justifies it.
 - Suspense and ErrorBoundary above every async boundary; one per logical region.
-- Forms: controlled inputs, Zod on submit, disable submit while pending.
+- Forms: controlled inputs, Zod on submit, block double submit while pending.
 - Styling: Tailwind by default, CSS Modules for one-offs, design tokens centralized.
 - Code-split at route boundaries; virtualize lists over 100 rows.
 - Tests: Vitest, RTL queries by role/label/text, Playwright e2e, axe in tests; `tsc --noEmit` is the health gate.
+
+- In an existing app, local conventions win; migrations are separate changes.
 
 ### Hard constraints
 - No `any`.
