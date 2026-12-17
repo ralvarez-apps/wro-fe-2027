@@ -91,7 +91,7 @@ export function aisle(index: number): Aisle {
   return a;
 }
 
-// ── Assumed placements (not dimensioned in the rulebook figures) ─────────────
+// Assumed placements (not dimensioned in the rulebook figures)
 
 export const WORKBENCH_X0 = (FIELD.widthMm - WORKBENCH.lengthMm) / 2;
 export const WORKBENCH_CENTER_X = FIELD.widthMm / 2;
@@ -126,7 +126,7 @@ export const coneSquares = (aisleIndex: number): readonly ConeSquare[] => {
   ];
 };
 
-// ── Provenance shown when an object is clicked ───────────────────────────────
+// Provenance shown when an object is clicked
 
 const f = (label: string, value: string, cite: Cite): Fact => ({ label, value, cite });
 

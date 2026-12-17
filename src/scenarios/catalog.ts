@@ -115,7 +115,7 @@ export const PRESETS: readonly Preset[] = [
   },
 ];
 
-// ── Random setups that follow the rulebook's randomisation rules ─────────────
+// Random setups that follow the rulebook's randomisation rules
 
 function pick<T>(items: readonly T[], rnd: () => number): T {
   const v = items[Math.floor(rnd() * items.length)];

@@ -335,7 +335,7 @@ function planRetrieval(setup: ScenarioSetup, speed: number): Plan {
   return finish(setup, boxes, b, [...COMMON_NOTES]);
 }
 
-// ── Advanced M2: classify products and shelve boxes in the right rack row ────
+// Advanced M2: classify products and shelve boxes in the right rack row
 
 const ROW_OF_PRODUCT = { block: 0, cylinder: 1, pyramid: 2 } as const;
 const PRODUCT_LABEL = { block: "rectangular block", cylinder: "cylinder", pyramid: "pyramid" } as const;
