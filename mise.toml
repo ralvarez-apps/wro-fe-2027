@@ -2,6 +2,7 @@
 # https://mise.jdx.dev/
 
 [tools]
+pnpm = "10.34.9"
 node = "26.5.0"
 # Task runner (go-task). Pinned so `task` resolves to go-task, not Taskwarrior.
 task = "3.54.0"
