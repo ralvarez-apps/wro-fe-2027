@@ -8,7 +8,7 @@
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc --noEmit && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview --base /fe/2027/ --outDir dist/fe/2027",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --maxWorkers=${TEST_WORKERS:-2}",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "deploy": "pnpm build && node --env-file-if-exists=.env scripts/deploy.mjs",
