@@ -3,6 +3,6 @@
 
 [tools]
 pnpm = "10.34.9"
-node = "26.5.0"
+node = "26.15.1"
 # Task runner (go-task). Pinned so `task` resolves to go-task, not Taskwarrior.
-task = "3.54.0"
+task = "3.55.0"
