@@ -1,0 +1,25 @@
+# Manual-dispatch only, deliberately: no push/tag/pull_request triggers, so
+# nothing runs on GitHub-hosted (billed) runners unless asked for. The same
+# audit runs locally with `pnpm audit --audit-level high`.
+name: scan
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26.5.0"
+      # pnpm through corepack (Node 25+ no longer bundles it, so install it).
+      - name: Enable pnpm
+        run: |
+          npm install --global corepack@0.34.0
+          corepack enable
+          corepack prepare pnpm@11.11.0 --activate
+      # The audit reads the lockfile; no install step is needed.
+      - run: pnpm audit --audit-level high
