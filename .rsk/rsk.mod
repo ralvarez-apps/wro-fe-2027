@@ -1,6 +1,6 @@
 version = 1
 tools = ["claude-code", "antigravity"]
-pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui-ux-architect", "mockup-architect", "feature-planner", "grill-with-docs", "design-patterns", "performance-reviewer", "webapp-testing", "pdf", "tdd", "react-architect", "repo-tooling-architect", "commit-author", "adhd-mode", "test-designer", "comment-hygiene"]
+pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui-ux-architect", "mockup-architect", "feature-planner", "grill-with-docs", "design-patterns", "performance-reviewer", "webapp-testing", "pdf", "tdd", "react-architect", "repo-tooling-architect", "commit-author", "adhd-mode", "test-designer", "comment-hygiene", "typescript-architect"]
 
 [skills]
   adhd-mode = "*"
@@ -22,6 +22,7 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
   tdd = "*"
   test-designer = "*"
   token-economy = "*"
+  typescript-architect = "*"
   ui-ux-architect = "*"
   unslop = "*"
   web-app-planner = "*"
