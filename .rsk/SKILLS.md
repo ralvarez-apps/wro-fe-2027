@@ -2,7 +2,7 @@
 
 # Pinned skills
 
-## rsk-guide v0.5.6
+## rsk-guide v0.6.0
 
 Operator's summary of the `rsk` CLI: manage ralvaskills skills via the `.rsk/` manifest, bundles, global installs, and the `rsk mcp` server.
 
@@ -98,7 +98,7 @@ Full guide: invoke the token-economy skill.
 
 - frontend-design: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
 
-## ui-ux-architect v1.4.0
+## ui-ux-architect v1.5.0
 
 Implementation standards for accessible, consistent, responsive frontends: WCAG 2.2 AA, Radix + Tailwind 4 + shadcn/ui, design tokens, four UI states, forms, motion, icons, testing.
 
@@ -113,7 +113,11 @@ Implementation standards for accessible, consistent, responsive frontends: WCAG 
 - A shared library is never patched from an app: each look is a library proposal (with a count), a documented app look, an app bug, or a contract question.
 - Use Radix primitives, Tailwind 4, and shadcn/ui recipes. Components live in your repo.
 - Centralize visual decisions as semantic design tokens (OKLCH colors, 4 px spacing scale).
-- Mobile-first; container queries when layout depends on the container; touch targets 44×44 px.
+- Mobile-first; container queries when layout depends on the container; touch targets 44×44 px, 24×24 minimum (WCAG 2.5.8).
+- Choose layout from size class or container width, never device type or orientation. Android: compact/medium one pane, expanded list-detail or supporting panes, large and extra-large for desktop. Apple: compact/regular on both axes. Replace layout components, do not stretch them.
+- Test every target surface: web at 320, 375, 768, 1280 and 1920 px; Android compact to extra-large; Apple both size classes; 200% text scale, dark/light, high contrast, RTL, keyboard, touch, pointer and reduced motion.
+- Map semantic tokens to platform roles (CSS, Compose `MaterialTheme`, SwiftUI, Fluent); share brand and navigation model, keep system controls, gestures, pickers and chrome native.
+- Agentic design separates generator and evaluator: write criteria first, give context, evaluate the running product with screenshots and flows, fix root causes and re-grade. A generator never approves its own screen.
 - Every surface that touches data has loading, error, empty and success states.
 - Error UI: plain language, retry, visible correlation ID, no stack traces.
 - Forms: validate on blur; errors below the input via `aria-describedby`; disable submit with `aria-disabled`.
@@ -138,29 +142,31 @@ Invoke the full skill when: designing or building screens, flows, components or 
 
 Full guide: invoke the ui-ux-architect skill.
 
-## mockup-architect v1.2.0
+## mockup-architect v1.4.0
 
-Self-contained HTML UI mockups: dated folders, gallery index, token variables, and the fixed preview bar for pages that offer options.
+Self-contained HTML UI mockups: dated folders, gallery index, token variables, a fixed preview bar, versioned shared assets, lifecycle and verification.
 
 ### Always-on rules
-- One `.html` opens from `file://`: inline or sibling CSS/JS, no build step, no CDN.
-- Layout `mockups/<collection>/<YYYY-MM-DD>/` with an `index.html` gallery and a row in the collection README.
+- One `.html` opens from `file://`: inline or sibling CSS/JS, no build step, no CDN; never imports app code.
+- Shared versioned library lives at `mockups/_shared/vN/` (tokens, stock chrome, fonts, pv-bar, verification helper). Rounds link one pinned version; copy assets only for frozen/standalone exports. Old rounds stay pinned; breaking changes create `vN+1`.
+- Layout `mockups/<collection>/<YYYY-MM-DD>/` with an `index.html` gallery, a short round `README.md` (status, question, related doc, variants, verification, supersedes) and a one-line row in the root README. Root README stays a short index.
+- Round folders hold page HTML, round CSS and reference images only; no duplicated stock CSS/fonts.
+- Lifecycle statuses: proposal, decided, shipped, superseded, dropped. Archive only rounds docs still link; prune unlinked rounds and unreferenced capture folders. Add capture dirs to `mockups/.gitignore`; compress large images; review at 50 MB.
 - Colours, radii, fonts are CSS variables on `:root`; variants are `:root[data-<axis>=<value>]`. Reuse the app's token names (`--bg --card --text --muted --line --line-strong --accent --btn-bg --btn-fg --shadow`).
-- For an existing screen, snapshot it with `scripts/snapshot.py` (mock or demo data) and write only `proposal.css`.
-- One question per page; a page offering options says what is decided and recommends one.
-- Numbers are real or marked sample.
-- Pages that offer options use the skill's pv-bar.css and pv-bar.js, copied next to the mockup. Axes go in the `pv-config` JSON before pv-bar.js. State: `<html data-*>`, `localStorage pv-*`, `?key=value` (query wins, not persisted). Add class `pv-clear` to the last section.
-- Axes only for what the owner can choose (palette, corners, accent, logo mark, density, theme).
-- Check contrast of every variant, not only the default.
+- For an existing web screen, snapshot it with `scripts/snapshot.py` (mock or demo data) and write only `proposal.css`. Native and desktop screens use simulator, emulator, device or window screenshots as baselines and map tokens to platform theme roles.
+- One question per page; a page offering options says what is decided and recommends one. Numbers are real or marked sample.
+- Pages that offer options use pv-bar.css and pv-bar.js (shared or copied). Axes go in `pv-config` JSON before pv-bar.js. State: `<html data-*>`, `localStorage pv-*`, `?key=value` (query wins, not persisted). Add class `pv-clear` to the last section.
+- Axes only for what the owner can choose (palette, corners, accent, logo mark, density, theme). Check contrast of every variant, not only the default.
 - Retrofit only pages that compare options; one-file-per-option rounds, JS-driven switchers and canvas exports are left alone. If the page is generated, change the generator and regenerate, never only the output.
-- Verify: parser check, axe per variant and theme, 390px and 1440px screenshots per variant, no console errors, works from `file://`.
+- Static verify: `python3 scripts/check_mockups.py <mockups-root> --round <round-dir>` for parse, relative links, gallery coverage, README presence, duplicate hashes, size report.
+- Browser verify: full WCAG 2.2 AA axe per page x variant x theme (not only contrast/target size), 1440/390 screenshots per variant, no console/page errors, no horizontal overflow, `file://` load smoke; run axe via local static server. Captures go to ignored/temp output unless committed as a reference image.
 
 ### Hard constraints
 - A mockup never imports the app's code; mockups never touch the app's source.
-- Superseded rounds move to `archive/`; do not edit them.
+- Superseded rounds move to `archive/` only when docs still link them; do not edit completed rounds.
 - Never click in a script; render an exact variant by `?query` URL.
 
-Invoke the full skill when: drawing, comparing or retrofitting a mockup, or when a mockup offers options to choose between.
+Invoke the full skill when: drawing, comparing, retrofitting or cleaning up mockups, or when a mockup offers options to choose between.
 
 Full guide: invoke the mockup-architect skill.
 
@@ -291,7 +297,7 @@ Invoke the full skill when: the user wants to build a feature or fix a bug test-
 
 Full guide: invoke the tdd skill.
 
-## react-architect v1.3.0
+## react-architect v1.5.0
 
 React 19 client standards: TypeScript strict, feature-based folders, hooks-first composition, TanStack Query for server state, zustand for cross-tree client state, Suspense and ErrorBoundary at every async boundary, Radix for a11y.
 
@@ -313,6 +319,7 @@ React 19 client standards: TypeScript strict, feature-based folders, hooks-first
 - Styling: Tailwind by default, CSS Modules for one-offs, design tokens centralized.
 - Code-split at route boundaries; virtualize lists over 100 rows.
 - Tests: Vitest, RTL queries by role/label/text, Playwright e2e, axe in tests; `tsc --noEmit` is the health gate.
+- Toolchain: Biome (not ESLint or Prettier), oxlint only for a type-aware gap, SWC or Oxc, Rspack or Rolldown, Lightning CSS, Tailwind 4; `tsc --noEmit` is the type gate (TypeScript 7 is the native compiler).
 
 - In an existing app, local conventions win; migrations are separate changes.
 
@@ -328,7 +335,7 @@ Invoke the full skill when: writing or reviewing React components, hooks, client
 
 Full guide: invoke the react-architect skill.
 
-## repo-tooling-architect v1.11.0
+## repo-tooling-architect v1.14.1
 
 Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, minimal pre-commit, env files, Renovate, agent instructions.
 
@@ -341,11 +348,13 @@ Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, min
 - Skip a task runner for single-language projects; add one for multi-language, multi-service or many multi-step commands. Task (`Taskfile.yml`) is the default, just (`justfile`) the alternative, one per repo.
 - Task names: `module[:submodule...]:verb[:target|mode]`, verb after the module, env and service as targets, unprefixed only for repo-wide entry points (grammar in `TASKFILE.md`). Stay flat until a module has 5+ tasks.
 - One modernise linter per language, committed at the root and run by `lint` and CI: golangci-lint with `modernize` plus `go fix -diff`, ruff with `UP`/`FURB`, Biome or oxlint for TS/JS. `tsc --noEmit` is `typecheck`, never `lint`.
+- One dependency vulnerability scanner per ecosystem, wired into CI and on a schedule that fires at least daily and before every release: trivy fs for breadth, govulncheck for Go (reachable-only, pin >= 1.10), uv audit, pip-audit or osv-scanner for Python, pnpm audit for Node. A repo with dependency manifests and no scanner is a gap.
+- Prefer the native rewrite when it has rule parity: Biome over ESLint + Prettier, ruff over black/isort/flake8, uv over pip/poetry/tox, prek over pre-commit, ripgrep/fd/sd over grep/find/sed. A faster tool that misses a rule is a downgrade.
 - Pre-commit stays minimal: whitespace, EOF, large files, merge conflicts, YAML/JSON, gitleaks; language linters run in the editor and CI.
 - Non-secret config: committed `.env` plus ignored `.env.local`, loaded by Task `dotenv:`. Real secrets come from an external manager. `.gitignore` includes `.env.local`; audit every `.env*` pattern. No `direnv` unless you need auto-activation on `cd`.
 - Renovate by default: minor and patch grouped weekly, security immediate, major bumps labeled and never auto-merged; Dependabot suits tiny single-language repos.
 - CI defaults to GitHub Actions; `act` is an opt-in local runner wired as one `ci:local` task with a gitignored `.secrets`.
-- `AGENTS.md` is the single source; `CLAUDE.md` stays thin (`@AGENTS.md` plus Claude-only lines); a nested `AGENTS.md` only when that package has its own commands. Aim under ~150 lines.
+- `AGENTS.md` is the single source; `CLAUDE.md` stays thin (`@AGENTS.md` plus Claude-only lines); a nested `AGENTS.md` only when that package has its own commands. It lists the `scan:` family and its cadence (before release, at least daily), maps each test tier to its task, and carries the repo's own extra commands typed by hand. Aim under ~150 lines.
 
 ### Hard constraints
 - Never copy a whole `.gitignore` default for languages you don't use.
@@ -356,7 +365,7 @@ Repo-root tooling: `.editorconfig`, `.gitignore`, version pins, task runner, min
 - Don't reimplement the pipeline as shell scripts; run the real workflow file with `act`.
 - Never publish from an `act` run in the working checkout: a release task clones the tag and runs `act --bind` from the clone.
 
-Invoke the full skill when: scaffolding or auditing a repo's tooling layer, choosing pins, task runner, hooks, env files or Renovate, writing `AGENTS.md`/`CLAUDE.md`, or naming Taskfile tasks.
+Invoke the full skill when: scaffolding or auditing a repo's tooling layer, choosing pins, task runner, hooks, env files, Renovate or dependency scanners, writing `AGENTS.md`/`CLAUDE.md`, or naming Taskfile tasks.
 
 Full guide: invoke the repo-tooling-architect skill.
 
@@ -409,7 +418,7 @@ Invoke the full skill when: the user says "adhd mode" or invokes /adhd-mode, or 
 
 Full guide: invoke the adhd-mode skill.
 
-## test-designer v1.6.1
+## test-designer v1.8.1
 
 Test suite design: logic tests separated from e2e tests, no time-based waiting, injectable clocks, readiness-gated e2e, redundancy pruning, flake triage.
 
@@ -423,6 +432,7 @@ Test suite design: logic tests separated from e2e tests, no time-based waiting, 
 - Prove each rule once, at the lowest tier. Delete tautological tests (mock-call asserts, expected values computed by the code under test), merge near-duplicates into table-driven cases, skip logic-free code.
 - Triage a flake before touching it: hidden wait, shared state, ambient time, real race, environment.
 - Audit by signal before cutting: cases per tier, call-count asserts, mocks of own or framework modules, sleeps, opt-in suites, repeated titles. Delete mirror tests first, then move tiers, then merge.
+- Record the tier-to-task map in the repo's `AGENTS.md` so an agent runs only the tier a change needs, not the whole suite; extra test commands are typed into the map by hand.
 - Several agents share one machine: check the load first (`uptime`, `free -h`, running sessions), then cap - profile is a starting point, lower under load, higher only after measuring. Cap workers per invocation (never `-n auto`), cap memory (`systemd-run --scope -p MemoryMax=`), set per-test timeouts, serialise heavy tests, and measure peak RSS once.
 
 ### Hard constraints

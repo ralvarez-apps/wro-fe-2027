@@ -4,6 +4,8 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
 
 [skills]
   adhd-mode = "*"
+  app-planner = "*"
+  app-reviewer = "*"
   blast-radius-reviewer = "*"
   comment-hygiene = "*"
   commit-author = "*"
@@ -25,6 +27,4 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
   typescript-architect = "*"
   ui-ux-architect = "*"
   unslop = "*"
-  web-app-planner = "*"
-  web-app-reviewer = "*"
   webapp-testing = "*"
