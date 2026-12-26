@@ -7,6 +7,7 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
   app-planner = "*"
   app-reviewer = "*"
   blast-radius-reviewer = "*"
+  ci-cd-architect = "*"
   comment-hygiene = "*"
   commit-author = "*"
   design-patterns = "*"
