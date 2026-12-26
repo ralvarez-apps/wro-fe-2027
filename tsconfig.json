@@ -11,6 +11,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
+    // Skip type-checking third-party .d.ts files (e.g. three/@types/three) to keep builds fast and avoid upstream declaration conflicts.
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client"]
