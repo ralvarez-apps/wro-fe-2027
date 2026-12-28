@@ -10,6 +10,7 @@ pinned = ["rsk-guide", "docs-architect", "token-economy", "frontend-design", "ui
   ci-cd-architect = "*"
   comment-hygiene = "*"
   commit-author = "*"
+  d2-architect = "*"
   design-patterns = "*"
   docs-architect = "*"
   feature-planner = "*"
