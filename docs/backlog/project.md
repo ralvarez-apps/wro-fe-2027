@@ -4,4 +4,5 @@ name: wro-fe-2027
 sections:
     - wro-fe-2027
     - unsorted
+    - diagrams
 ---
