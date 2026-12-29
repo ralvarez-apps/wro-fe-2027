@@ -33,7 +33,17 @@ const strip = (text) =>
 
 const base = JSON.parse(strip(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8")));
 // `path*` matches /fe/2027 and /fe/2027/...; the assets layer redirects /fe/2027 to /fe/2027/.
-const config = host ? { ...base, routes: [{ pattern: `${host}${path}*`, zone_name: zone }] } : base;
+// Also bind origin-root /robots.txt and /sitemap.xml so crawlers get 200 text/xml instead of 522.
+const config = host
+  ? {
+      ...base,
+      routes: [
+        { pattern: `${host}${path}*`, zone_name: zone },
+        { pattern: `${host}/robots.txt`, zone_name: zone },
+        { pattern: `${host}/sitemap.xml`, zone_name: zone },
+      ],
+    }
+  : base;
 const out = new URL("../wrangler.deploy.jsonc", import.meta.url);
 writeFileSync(out, `${JSON.stringify(config, null, 2)}\n`);
 console.error(
