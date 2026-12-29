@@ -2,6 +2,8 @@
 # https://mise.jdx.dev/
 
 [tools]
+"github:ralvarez-ai/ralvaskills" = "3.11.0"
+"go:go.ralva.dev/ralvabacklog/cmd/rbg" = "0.3.0"
 pnpm = "12.29.0"
 node = "26.15.1"
 # Task runner (go-task). Pinned so `task` resolves to go-task, not Taskwarrior.

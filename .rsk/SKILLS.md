@@ -31,7 +31,7 @@ Operator summary for the `rsk` CLI: `.rsk/` manifests, sources/trust, tool permi
 
 Full guide: invoke the rsk-guide skill.
 
-## docs-architect v1.5.0
+## docs-architect v1.6.0
 
 Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the state, and moving a file is a state change.
 
@@ -51,6 +51,7 @@ Purpose: one `docs/` tree where the folder is the doc type, frontmatter is the s
 
 - Never edit an accepted ADR body; only `status` and `superseded_by`. Never reuse an ADR number. Keep `adr/` flat, no per-project subfolder.
 - Never rewrite reviews or changes; add a new dated doc.
+- Never scatter a review or audit: its findings go in the owning repo's `docs/reviews/`, never `/tmp`, `~/Downloads`, or a scratch dir.
 - Create a per-project subfolder inside a type only after ~10 files of that type.
 - Migrate: propose moves and renames, wait for approval, then move. Drafts over 2 months old are promoted or deleted.
 - Stale work is pruned, not archived: a backlog item unmoved for 2-3 months is deleted or demoted.
@@ -96,17 +97,17 @@ Full guide: invoke the token-economy skill.
 
 - frontend-design: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
 
-## ui-ux-architect v1.12.0
+## ui-ux-architect v1.13.1
 
 Accessible, responsive UI standards: WCAG 2.2 AA, Radix + Tailwind 4 + shadcn/ui, tokens, states, motion, mobile/native craft.
 
 ### Always-on rules
 - WCAG 2.2 AA: semantic HTML (`<button>`, not `<div onClick>`), keyboard-operable + visible focus, 4.5:1 text / 3:1 UI contrast, `<label htmlFor>`, ARIA only as needed (`aria-label`, `aria-hidden`).
-- Respect `prefers-reduced-motion`: functional 100-300 ms `transform`/`opacity` motion; CSS/WAAPI first, Motion (`motion/react`) for React, GSAP for timelines; one lib, INP <= 200 ms, CLS <= 0.1.
+- Respect `prefers-reduced-motion`: functional 100-300 ms `transform`/`opacity` motion; CSS/WAAPI first, `motion/react` (`LazyMotion` async `domMax`, no SSR `initial={{ opacity: 0 }}`), GSAP for timelines; scoped View Transitions (`data-vt`), `::details-content` accordions; one lib, INP <= 200 ms, CLS <= 0.1.
 - Never patch a shared library from an app: classify as proposal (with count), app look, app bug, or contract question.
 - Radix + Tailwind 4 + shadcn/ui recipes (in-repo). Semantic OKLCH tokens, 4 px scale, one surface grammar per theme, shared control-height token (44 px coarse pointers).
 - Layout: one primary job/action/archetype per view; no duplicate shell/body titles, stacked dividers, or double card-table borders; `gap-*` over `space-y-*`; single mobile row padding owner; explicit mobile table layout; `relative overflow-x-auto` around `sr-only` captions; fold lone phone toggles; no 320 px page scroll.
-- Decouple 44 px / 48 dp hit slop from small icon boxes (24 px min, WCAG 2.5.8). Use `@container` when container width drives shape.
+- Decouple 44 px / 48 dp hit slop from small icon boxes (24 px min, WCAG 2.5.8). Set `scroll-margin-top` to clear sticky headers; keep `selected` vs `hovered` state separate (`hovered ?? selected`). Use `@container` when container width drives shape.
 - Phone & native: 3-5 bottom destinations (hub over bare "More"), bottom-third primary action, one-open swipe rows (haptics + a11y actions + tap-through), sheets for tasks / dialogs for decisions, keyboard clears field/submit, offline + retry.
 - Size-class layouts (never device/orientation); keep web/native phone vocabulary and budget aligned (only chrome/capabilities differ; keep screen maps consistent). Map semantic tokens to platform roles and shapes (M3 defaults); sharp brand stays on brand layer.
 - Test web 320/375/768/1280/1920, native size classes, 200% text scale, light/dark, high contrast, RTL, keyboard, touch, pointer, reduced motion; verify in browser/axe (0 AA violations; Lighthouse >= 95 where CI runs it, subset of axe).
@@ -119,15 +120,16 @@ Accessible, responsive UI standards: WCAG 2.2 AA, Radix + Tailwind 4 + shadcn/ui
 
 Full guide: invoke the ui-ux-architect skill.
 
-## mockup-architect v1.7.3
+## mockup-architect v1.8.0
 
-Self-contained HTML UI mockups: dated folders, shared assets, CSS tokens, `pv-bar`, lifecycle, verification.
+Self-contained HTML UI mockups: dated folders, shared assets, CSS tokens, `pv-bar`, lo-fi wireframes, lifecycle, verification.
 
 ### Always-on rules
 - Standalone `.html` opens from `file://` (no build/CDN/app imports); link pinned `mockups/_shared/vN/` (tokens, chrome, fonts, `pv-bar`, verifier); breaking changes create `vN+1`.
 - Layout `mockups/<collection>/<YYYY-MM-DD>/` with `index.html`, short `README.md` (status, question, variants, supersedes), and one-line root index row. Statuses: `proposal`/`decided`/`shipped`/`superseded`/`dropped`; delete losing proposals + update tracking index on promotion; prune unlinked/capture dirs (50 MB review).
 - Use CSS vars matching app tokens (`--bg`, `--card`, `--text`, `--muted`, `--line`, `--accent`, etc.) with `:root[data-<axis>=<value>]` variants; existing web screens use `scripts/snapshot.py` + `proposal.css`; native/desktop use device/window screenshots + platform shapes/targets/corners.
 - One question + recommendation per page; honest or marked-sample data. Option pages use `pv-bar.{css,js}` (`pv-config` JSON, `?key=value` overrides, `pv-clear` on last section); check contrast on every variant.
+- Structure not settled yet? Lo-fi wireframe first: grayscale boxes, system font, size classes (not devices), the data states, no tokens and no `pv-bar`; promote to high fidelity in the same round folder.
 - Verify: `python3 scripts/check_mockups.py <root> --round <dir>`, plus full WCAG 2.2 AA axe (via local server) per page x variant x theme, 1440/390 shots, no overflow or console errors.
 
 ### Hard constraints
@@ -182,7 +184,7 @@ Invoke the full skill when: a plan or design already exists and needs stress-tes
 
 Full guide: invoke the grill-with-docs skill.
 
-## design-patterns v1.1.4
+## design-patterns v1.1.5
 
 Skeptical catalog for Go and Python: which patterns to keep, avoid, or hand to another skill. Consult before adding a pattern; not a refactoring step.
 
@@ -208,7 +210,7 @@ Invoke the full skill when: a pattern is proposed for a change, a cargo-cult pat
 
 Full guide: invoke the design-patterns skill.
 
-## performance-reviewer v1.3.0
+## performance-reviewer v1.3.1
 
 Cross-language performance review: N+1, missing indexes, blocking async I/O, allocation hot paths, unbounded memory, slow algorithms. Measurement-grounded.
 
@@ -264,7 +266,7 @@ Invoke the full skill when: the user wants to build a feature or fix a bug test-
 
 Full guide: invoke the tdd skill.
 
-## react-architect v1.8.0
+## react-architect v1.8.1
 
 React 19 client standards: TS strict, feature folders, hooks-first, TanStack Query, zustand, Suspense/ErrorBoundary, Radix a11y.
 
@@ -303,7 +305,7 @@ Invoke the full skill when: writing or reviewing React components, hooks, client
 
 Full guide: invoke the react-architect skill.
 
-## repo-tooling-architect v1.17.0
+## repo-tooling-architect v1.18.0
 
 Repo-root tooling: `.editorconfig`, `.gitignore`, agent ignore files, pins, task runner, pre-commit, env files, Renovate, scanners, `AGENTS.md`.
 
@@ -313,7 +315,7 @@ Repo-root tooling: `.editorconfig`, `.gitignore`, agent ignore files, pins, task
 - Add curated agent ignore files (`.geminiignore`, `.ignore`, Claude `permissions.deny` `Read(...)`) for lockfiles/caches/vendor/builds while keeping manifests readable.
 - Pin tools in `mise.toml` (`.prototools` alternative); CI installs the same pins. Scripts/tests use declared packages, not unpinned host binaries.
 - Task runner only when multi-language/multi-service/multi-step (`Taskfile.yml` default, `justfile` alternative, one per repo). Grammar: `module[:sub]:verb[:target|mode]`; flat until 5+ tasks.
-- One modernise linter per language at the root (`golangci-lint` `modernize` + `go fix -diff`, ruff `UP`/`FURB`, Biome/oxlint); `tsc --noEmit` is `typecheck`. Add coverage-floor gates (`task coverage`) and, in multi-repo orgs, an internal module-path allowlist gate.
+- One modernise linter per language at the root (`golangci-lint` `modernize` + `go fix -diff`, ruff `UP`/`FURB`, Biome/oxlint); `tsc --noEmit` is `typecheck`. For custom CSS class naming, pair Biome (`css.parser.tailwindDirectives: true`) with bare Stylelint (`selector-class-pattern` BEM + `is-*`/`has-*`, `keyframes-name-pattern`, `custom-property-pattern`, `selector-max-id: 0`) as `lint:css` inside `lint`. Add coverage-floor gates (`task coverage`) and, in multi-repo orgs, an internal module-path allowlist gate.
 - Daily + pre-release dependency scanning in CI: `scan:deps` (osv-scanner) across lockfiles, trivy fs/secrets, govulncheck (>=1.10), uv/pip-audit, pnpm audit.
 - Minimal pre-commit (whitespace, EOF, large files, conflicts, YAML/JSON, gitleaks); language linters run in editor/CI.
 - Non-secret `.env` (committed) + `.env.local` (ignored, via Task `dotenv:`); real secrets in an external manager. Renovate groups minor/patch weekly, security immediate, major labeled/manual.
