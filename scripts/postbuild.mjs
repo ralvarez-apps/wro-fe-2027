@@ -22,6 +22,13 @@ if (origin) {
 
   const htmlFile = new URL("index.html", appRoot);
   const html = readFileSync(htmlFile, "utf8");
-  const tags = `<link rel="canonical" href="${pageUrl}" />\n    <meta property="og:url" content="${pageUrl}" />\n  </head>`;
+  const ogImage = `${pageUrl}og.png`;
+  const tags = [
+    `<link rel="canonical" href="${pageUrl}" />`,
+    `    <meta property="og:url" content="${pageUrl}" />`,
+    `    <meta property="og:image" content="${ogImage}" />`,
+    `    <meta name="twitter:image" content="${ogImage}" />`,
+    "  </head>",
+  ].join("\n");
   writeFileSync(htmlFile, html.replace("</head>", tags));
 }
